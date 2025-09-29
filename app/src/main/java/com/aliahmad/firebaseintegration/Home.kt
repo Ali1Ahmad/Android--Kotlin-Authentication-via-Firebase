@@ -62,8 +62,10 @@ class Home : AppCompatActivity() {
         save_btn.setOnClickListener {
 
             var db= FirebaseDatabase.getInstance()
-            var ref=db.getReference("message")
-            ref.setValue(et.text.toString())
+            var ref=db.getReference("dataarray").push()
+
+            var data= MyData(et.text.toString(),"22","Islamabad")
+            ref.setValue(data)
         }
 
     }
